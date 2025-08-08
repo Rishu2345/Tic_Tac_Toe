@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "814092556176",
+    "project_id": "tic-tac-toe-90453",
+    "storage_bucket": "tic-tac-toe-90453.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:814092556176:android:2c720c6d7fa7b4e8984515",
+        "android_client_info": {
+          "package_name": "com.example.tictactoe"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "814092556176-p30hsrbam3vdhdn69h9kgpk0vu9k0i8o.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.tictactoe",
+            "certificate_hash": "09eeebe611eb17346d499601433fd7ec707ad0a9"
+          }
+        },
+        {
+          "client_id": "814092556176-fmd1phbj606p938cp1tfv3kj8qumrpur.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4KSDmC4mTfMUxVnjoajeWZHR-m_CZDsg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "814092556176-fmd1phbj606p938cp1tfv3kj8qumrpur.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
