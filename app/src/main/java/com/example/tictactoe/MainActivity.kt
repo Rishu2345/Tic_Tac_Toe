@@ -13,9 +13,18 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.annotation.RequiresApi
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -36,7 +45,9 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -103,8 +114,10 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.core.animation.doOnEnd
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -161,6 +174,7 @@ class MainActivity : ComponentActivity() {
 
             }
         }
+
         setContent {
             TicTacToeTheme {
                 // A surface container using the 'background' color from the theme
@@ -174,6 +188,8 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+        WindowCompat.setDecorFitsSystemWindows(window,false)
+
     }
 }
 
@@ -347,7 +363,9 @@ fun SignIn(navController: NavHostController,viewModel: MainViewModel) {
     val googleAuthUiClient = GoogleAuthUiClient(context)
     val scope = rememberCoroutineScope()
 
-    Box(modifier = Modifier.fillMaxSize()){
+    Box(modifier = Modifier.fillMaxSize()
+        .safeDrawingPadding()
+    ){
         Column(modifier = Modifier.align(Alignment.Center),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally)
@@ -374,7 +392,7 @@ fun SignIn(navController: NavHostController,viewModel: MainViewModel) {
                 val signInResult = googleAuthUiClient.signIn()
                 Log.d("Finding Error",signInResult.toString())
                 if (signInResult != null) {
-                    // ✅ Use sign-in data in UI
+
                     viewModel.updateUserName(signInResult.userName?:"")
                     viewModel.updateUserId(signInResult.userId?:"")
                     Log.d("Finding Error",viewModel.userName)
@@ -392,7 +410,8 @@ fun SignIn(navController: NavHostController,viewModel: MainViewModel) {
             shape = RoundedCornerShape(10.dp),
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .fillMaxWidth(0.8f)) {
+                .fillMaxWidth(0.8f)
+                .heightIn(max = 120.dp)){
             Image(painter = painterResource(id = R.drawable.google_logo_foreground) , contentDescription ="This is just a google icon" )
             Text("\tSign in with Google",
                 color = Color.Black,
@@ -561,7 +580,8 @@ fun HomeScreen(navController: NavHostController,context: Context,viewModel: Main
     Box(modifier = Modifier)
     Column(modifier = Modifier
         .fillMaxSize()
-        .padding(20.dp, 30.dp, 20.dp, 10.dp)
+        .padding(10.dp, 30.dp, 20.dp, 30.dp)
+        .safeDrawingPadding()
         .pointerInput(Unit) {
             detectHorizontalDragGestures(
                 onDragEnd = {
@@ -773,6 +793,7 @@ fun HomeScreen(navController: NavHostController,context: Context,viewModel: Main
             Image(painter = painterResource(id = R.drawable.home), contentDescription = "home Logo")
             Image(painter = painterResource(id = R.drawable.games), contentDescription = "games", modifier = Modifier.clickable(true, onClick = {navController.navigate("onlineScreen")}))
             Image(painter = painterResource(id = R.drawable.people_alt), contentDescription = "people alt", modifier = Modifier.clickable(true, onClick = {navController.navigate("friendScreen")}))
+            Image(painter = painterResource(id = R.drawable.robot), contentDescription = "people alt",colorFilter = ColorFilter.tint(Color(0xFF2475C5)), modifier = Modifier.clickable(true, onClick = {navController.navigate("botGaming")}))
 
         }
     }
@@ -1054,7 +1075,8 @@ fun OnlinePlayerScreen(navController: NavHostController,context: Context,viewMod
     var debounceJob by remember { mutableStateOf<Job?>(null) }
     Column(modifier = Modifier
         .fillMaxSize()
-        .padding(20.dp, 30.dp, 20.dp, 10.dp)
+        .padding(10.dp, 30.dp, 20.dp, 30.dp)
+        .safeDrawingPadding()
         .pointerInput(Unit) {
             detectHorizontalDragGestures(
                 onDragEnd = {
@@ -1169,6 +1191,8 @@ fun OnlinePlayerScreen(navController: NavHostController,context: Context,viewMod
             Image(painter = painterResource(id = R.drawable.people_alt), contentDescription = "people alt",
                 modifier = Modifier.clickable(onClick = {navController.navigate("friendScreen")})
             )
+            Image(painter = painterResource(id = R.drawable.robot),colorFilter = ColorFilter.tint(Color(0xFF2475C5)), contentDescription = "people alt", modifier = Modifier.clickable(true, onClick = {navController.navigate("botGaming")}))
+
 
         }
 
@@ -1832,7 +1856,8 @@ fun FriendsScreen(navController: NavHostController,context: Context,viewModel: M
 
     Column(modifier = Modifier
         .fillMaxSize()
-        .padding(20.dp, 30.dp, 20.dp, 10.dp)
+        .padding(10.dp, 30.dp, 20.dp, 30.dp)
+        .safeDrawingPadding()
         .pointerInput(Unit) {
             detectHorizontalDragGestures(
                 onDragEnd = {
@@ -1987,6 +2012,8 @@ fun FriendsScreen(navController: NavHostController,context: Context,viewModel: M
             Image(painter = painterResource(id = R.drawable.games), contentDescription = "games",
                 modifier = Modifier.clickable(onClick = {navController.navigate("onlineScreen")}))
             Image(painter = painterResource(id = R.drawable.people_alt), contentDescription = "people alt",colorFilter = ColorFilter.tint(Color.White))
+            Image(painter = painterResource(id = R.drawable.robot), contentDescription = "people alt",colorFilter = ColorFilter.tint(Color(0xFF2475C5)), modifier = Modifier.clickable(true, onClick = {navController.navigate("botGaming")}))
+
 
         }
 
@@ -1996,7 +2023,6 @@ fun FriendsScreen(navController: NavHostController,context: Context,viewModel: M
 }
 
 
-@RequiresApi(Build.VERSION_CODES.O)
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun GameScreen(viewModel: MainViewModel, context: Context,gamingId : String,navController: NavHostController) {
@@ -2279,7 +2305,13 @@ fun AppNavigation(context: Context,startingDestination:String,currentUser:Fireba
         Log.d("User id in name model" ,it)
     }
     val navController = rememberNavController()
-    NavHost(navController = navController, startDestination = startingDestination) {
+    NavHost(navController = navController,
+        startDestination = startingDestination,
+        enterTransition   = { zoomIn() },
+        exitTransition    = { zoomOut() },
+        popEnterTransition = { zoomIn() },
+        popExitTransition  = { zoomOut() })
+    {
         composable("onboarding") { OnboardingScreen(modifier = Modifier, navController = navController)  }
         composable("signIn") { SignIn(navController = navController,viewModel)}
         composable("profile"){ HomeScreenWithSideBar(navController = navController, context = context,viewModel) }
@@ -2291,6 +2323,21 @@ fun AppNavigation(context: Context,startingDestination:String,currentUser:Fireba
             val gameId:String = it.arguments?.getString("Id") ?: ""
             GameScreen(viewModel = viewModel, context = context, gamingId = gameId,navController)
         }
+        composable("botGaming"){BotGameScreen(viewModel,navController)}
     }
 }
 
+@OptIn(ExperimentalAnimationApi::class)
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.zoomIn(): EnterTransition =
+    scaleIn(
+        initialScale = 0.8f,
+        animationSpec = tween(durationMillis = 300)
+    ) + fadeIn(animationSpec = tween(300))
+
+
+@OptIn(ExperimentalAnimationApi::class)
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.zoomOut(): ExitTransition =
+    scaleOut(
+        targetScale = 1.2f,
+        animationSpec = tween(durationMillis = 300)
+    ) + fadeOut(animationSpec = tween(300))

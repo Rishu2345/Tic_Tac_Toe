@@ -97,4 +97,8 @@ dependencies {
 
     implementation("androidx.media3:media3-exoplayer:1.2.0")
 
+    //tensorFlow lite dependencies
+    implementation("org.tensorflow:tensorflow-lite:2.17.0")
+    implementation("org.tensorflow:tensorflow-lite-support:0.5.0")
+
 }
