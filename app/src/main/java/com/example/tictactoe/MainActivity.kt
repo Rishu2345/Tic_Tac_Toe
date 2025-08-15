@@ -81,7 +81,6 @@ import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -116,7 +115,6 @@ import androidx.core.animation.doOnEnd
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.media3.exoplayer.ExoPlayer
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -1516,8 +1514,7 @@ fun MutualFriend(
     modifier: Modifier = Modifier,
     friendStatus: FriendStatus,
     viewModel: MainViewModel,
-    navController: NavHostController,
-    context :Context
+    navController: NavHostController
 ) {
     val senderId = viewModel.userId
     val firestoreFunction = FireStoreFunction()
@@ -1990,7 +1987,7 @@ fun FriendsScreen(navController: NavHostController,context: Context,viewModel: M
             else{
 
                 friendList.forEach {
-                    MutualFriend(Modifier, it,viewModel, navController,context)
+                    MutualFriend(Modifier, it,viewModel, navController)
                     Spacer(
                         Modifier
                             .fillMaxWidth()
@@ -2323,7 +2320,7 @@ fun AppNavigation(context: Context,startingDestination:String,currentUser:Fireba
             val gameId:String = it.arguments?.getString("Id") ?: ""
             GameScreen(viewModel = viewModel, context = context, gamingId = gameId,navController)
         }
-        composable("botGaming"){BotGameScreen(viewModel,navController)}
+        composable("botGaming"){BotGameScreen(viewModel)}
     }
 }
 

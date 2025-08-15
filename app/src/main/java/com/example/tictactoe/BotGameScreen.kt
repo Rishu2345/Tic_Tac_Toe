@@ -41,13 +41,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.navigation.NavHostController
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun BotGameScreen(viewModel: MainViewModel,navController: NavHostController) {
+fun BotGameScreen(viewModel: MainViewModel) {
 
     val context = LocalContext.current
     val userId by remember { mutableStateOf(viewModel.userId) }
@@ -85,22 +84,25 @@ fun BotGameScreen(viewModel: MainViewModel,navController: NavHostController) {
         if(moves > 2 && !showResult){
             Log.d("moves",board.toString())
             realTimeDatabaseFunction.checkForWinner(board)?.let { winner ->
-                if(winner == "X"){
-                    result = "Won"
-                    msg = "Congratulation !"
-                    color = Color(0xFF46A3FF)
-                    fireStoreFunction.updateWins(userId){}
-                }else if(winner == "O"){
-                    result = "Lost"
-                    msg = "Better Luck Next Time !"
-                    color = Color(0xFFFF827E)
-                    fireStoreFunction.updateLoss(userId){}
-                }
-                else{
-                    result = "Draw"
-                    msg = "Nice Fight"
-                    color = Color.LightGray
-                    fireStoreFunction.updateDraw(userId){}
+                when (winner) {
+                    "X" -> {
+                        result = "Won"
+                        msg = "Congratulation !"
+                        color = Color(0xFF46A3FF)
+                        fireStoreFunction.updateWins(userId){}
+                    }
+                    "O" -> {
+                        result = "Lost"
+                        msg = "Better Luck Next Time !"
+                        color = Color(0xFFFF827E)
+                        fireStoreFunction.updateLoss(userId){}
+                    }
+                    else -> {
+                        result = "Draw"
+                        msg = "Nice Fight"
+                        color = Color.LightGray
+                        fireStoreFunction.updateDraw(userId){}
+                    }
                 }
                 showResult = true
             }
